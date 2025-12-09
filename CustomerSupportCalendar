@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>12 Days of Christmas Advent Calendar</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffecd2, #fcb69f);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(80px, 120px));
+      gap: 15px;
+      max-width: 600px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .door {
+      position: relative;
+      width: 100%;
+      padding-top: 120%; /* keeps doors square-ish */
+      perspective: 800px;
+      cursor: pointer;
+    }
+
+    .door-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .door.opened .door-inner {
+      transform: rotateY(180deg);
+    }
+
+    .door-front,
+    .door-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      box-sizing: border-box;
+      backface-visibility: hidden;
+    }
+
+    .door-front {
+      background: linear-gradient(135deg, #c81d25, #f05454);
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .door-back {
+      background: #fffdf7;
+      transform: rotateY(180deg);
+      border: 2px solid #f1c40f;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 12px;
+      overflow: auto;
+    }
+
+    .door-back-content {
+      max-height: 100%;
+    }
+
+    .day-label {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      opacity: 0.8;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .calendar {
+        grid-template-columns: repeat(3, minmax(80px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>12 Days of Christmas</h1>
+  <p class="subtitle">
+    Click each numbered door to open it and reveal your surprise text!
+  </p>
+
+  <div class="calendar" id="calendar"></div>
+
+  <p class="footer-note">
+    To change the text for each day, open this file in a text editor and edit the
+    <strong>dayMessages</strong> in the script.
+  </p>
+
+  <script>
+    // 🔔 EDIT THESE MESSAGES TO CHANGE THE TEXT BEHIND EACH DOOR 🔔
+    const dayMessages = [
+      "Day 1: A cozy Christmas movie night! 🎬",
+      "Day 2: Bake cookies together. 🍪",
+      "Day 3: Write a kind note to someone. 💌",
+      "Day 4: Hot chocolate with extra marshmallows. ☕️",
+      "Day 5: Go for a walk to see Christmas lights. ✨",
+      "Day 6: Sing your favorite Christmas song. 🎶",
+      "Day 7: Do one secret act of kindness. 🤫",
+      "Day 8: Make a paper snowflake. ❄️",
+      "Day 9: Share your favorite Christmas memory. 🎄",
+      "Day 10: Read a Christmas story together. 📖",
+      "Day 11: Wear something festive today! 🎁",
+      "Day 12: Open a special gift or plan a fun treat! 🎉"
+    ];
+
+    // 💡 You can also change the door labels here if you want different text than just 1–12:
+    const dayLabels = [
+      "Day 1",
+      "Day 2",
+      "Day 3",
+      "Day 4",
+      "Day 5",
+      "Day 6",
+      "Day 7",
+      "Day 8",
+      "Day 9",
+      "Day 10",
+      "Day 11",
+      "Day 12"
+    ];
+
+    const calendarEl = document.getElementById("calendar");
+
+    dayMessages.forEach((message, index) => {
+      const dayNumber = index + 1;
+
+      const door = document.createElement("div");
+      door.className = "door";
+
+      const doorInner = document.createElement("div");
+      doorInner.className = "door-inner";
+
+      const front = document.createElement("div");
+      front.className = "door-front";
+      front.textContent = dayNumber;
+
+      const back = document.createElement("div");
+      back.className = "door-back";
+
+      const backContent = document.createElement("div");
+      backContent.className = "door-back-content";
+      backContent.textContent = message;
+
+      const label = document.createElement("div");
+      label.className = "day-label";
+      label.textContent = dayLabels[index] || `Day ${dayNumber}`;
+
+      back.appendChild(backContent);
+      back.appendChild(label);
+
+      doorInner.appendChild(front);
+      doorInner.appendChild(back);
+      door.appendChild(doorInner);
+
+      // Click to open/close
+      door.addEventListener("click", () => {
+        door.classList.toggle("opened");
+      });
+
+      calendarEl.appendChild(door);
+    });
+  </script>
+</body>
+</html>
